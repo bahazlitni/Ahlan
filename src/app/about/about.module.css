@@ -1,0 +1,416 @@
+.page {
+  min-height: 100svh;
+  overflow: clip;
+  background: #07152f;
+  color: #07152f;
+}
+
+.storySection {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(7rem, 11vw, 11rem) clamp(1.5rem, 8vw, 8.5rem) clamp(5.5rem, 9vw, 9rem);
+  background:
+    radial-gradient(circle at 83% 22%, rgba(188, 148, 82, 0.12), transparent 27rem),
+    #f0e8da;
+}
+
+.storyGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(90rem, 100%);
+  grid-template-columns: minmax(0, 0.9fr) minmax(20rem, 0.8fr);
+  gap: clamp(4rem, 10vw, 12rem);
+  margin-inline: auto;
+}
+
+.storyHeading h2 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(3.5rem, 6.2vw, 6.9rem);
+  font-weight: 510;
+  letter-spacing: -0.07em;
+  line-height: 0.92;
+}
+
+.storyCopy {
+  align-self: end;
+  padding-bottom: 0.5rem;
+}
+
+.storyCopy p {
+  max-width: 49ch;
+  margin: 1.35rem 0 0;
+  color: rgba(7, 21, 47, 0.66);
+  font-size: clamp(0.98rem, 1.08vw, 1.08rem);
+  line-height: 1.82;
+}
+
+.storyCopy .storyLead {
+  margin-top: 0;
+  color: #07152f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.55rem, 2.25vw, 2.35rem);
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.purposeSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(22rem, 0.92fr);
+  align-items: center;
+  gap: clamp(3.5rem, 8vw, 9rem);
+  padding: clamp(7rem, 11vw, 11rem) clamp(1.5rem, 8vw, 8.5rem);
+  background:
+    radial-gradient(circle at 76% 35%, rgba(188, 148, 82, 0.08), transparent 27rem),
+    #061229;
+  color: #f4f0e8;
+}
+
+.purposeVisual {
+  position: relative;
+  max-width: 52rem;
+  margin: 0;
+  overflow: hidden;
+  background: #020713;
+}
+
+.purposeVisual > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: saturate(0.82) contrast(1.03);
+}
+
+.purposeCopy h2 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(3.2rem, 5.5vw, 6.4rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.96;
+}
+
+.purposeCopy > p:not(:first-child) {
+  max-width: 47ch;
+  margin: 1.5rem 0 0;
+  color: rgba(244, 240, 232, 0.61);
+  font-size: clamp(0.98rem, 1.05vw, 1.08rem);
+  line-height: 1.78;
+}
+
+.principlesSection {
+  padding: clamp(7rem, 11vw, 11rem) clamp(1.5rem, 8vw, 8.5rem);
+  background:
+    radial-gradient(circle at 50% 12%, rgba(255, 242, 213, 0.2), transparent 25rem),
+    linear-gradient(135deg, #a77a3b, #bc9452 48%, #c8a564);
+}
+
+.principlesHeader,
+.principlesGrid {
+  width: min(90rem, 100%);
+  margin-inline: auto;
+}
+
+.principlesHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(19rem, 0.55fr);
+  align-items: end;
+  gap: clamp(3rem, 8vw, 9rem);
+}
+
+.principlesHeader h2 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(3.5rem, 6vw, 6.8rem);
+  font-weight: 510;
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+}
+
+.principlesHeader > p:last-child {
+  max-width: 42ch;
+  margin: 0 0 0.4rem;
+  color: rgba(7, 21, 47, 0.68);
+  font-size: clamp(0.98rem, 1.05vw, 1.08rem);
+  line-height: 1.75;
+}
+
+.principlesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4.5rem);
+  margin-top: clamp(4rem, 7vw, 7rem);
+  padding: 0;
+  list-style: none;
+}
+
+.principlesGrid li {
+  min-height: 13rem;
+  padding: 0;
+}
+
+.principlesGrid h3 {
+  max-width: 11ch;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 2.6vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.principlesGrid p {
+  margin: 1.2rem 0 0;
+  color: rgba(7, 21, 47, 0.64);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.journeysSection {
+  padding: clamp(7rem, 11vw, 11rem) clamp(1.5rem, 8vw, 8.5rem);
+  background: #f0e8da;
+}
+
+.journeysHeader,
+.journeyLinks {
+  width: min(90rem, 100%);
+  margin-inline: auto;
+}
+
+.journeysHeader {
+  text-align: center;
+}
+
+.journeysHeader h2 {
+  max-width: 15ch;
+  margin: 0 auto;
+  color: #07152f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.2rem, 5.5vw, 6.2rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+}
+
+.journeyLinks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  margin-top: clamp(4rem, 7vw, 7rem);
+}
+
+.journeyReveal > a {
+  position: relative;
+  display: grid;
+  min-height: 15rem;
+  grid-template-rows: 1fr auto;
+  padding: clamp(2rem, 3.5vw, 3.5rem);
+  background: rgba(7, 21, 47, 0.055);
+  color: #07152f;
+  text-decoration: none;
+  transition: background 260ms ease, color 260ms ease;
+}
+
+.journeyReveal > a:hover {
+  background: #07152f;
+  color: #f4f0e8;
+}
+
+.journeyTitle {
+  display: flex;
+  align-self: center;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.journeyReveal {
+  min-width: 0;
+  height: 100%;
+}
+
+.journeyReveal > a {
+  height: 100%;
+}
+
+.journeyTitle strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 3.5vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+.journeyRoute {
+  max-width: 26ch;
+  padding-top: 1.2rem;
+  color: rgba(7, 21, 47, 0.68);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.ctaSection {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.5rem);
+  padding: clamp(5.5rem, 8vw, 8rem) clamp(1.5rem, 8vw, 8.5rem);
+  overflow: hidden;
+  background: #040c1c;
+  color: #f4f0e8;
+}
+
+.ctaCopy h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 4vw, 4.8rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.ctaAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.2rem 1.3rem;
+  background: #bc9452;
+  color: #07152f;
+  font-size: 0.92rem;
+  font-weight: 680;
+  text-decoration: none;
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.ctaActionReveal {
+  min-width: 0;
+}
+
+.ctaActionReveal .ctaAction {
+  width: 100%;
+}
+
+.ctaAction:hover {
+  background: #d4ad69;
+  color: #07152f;
+}
+
+.rtl .storyHeading h2,
+.rtl .purposeCopy h2,
+.rtl .principlesHeader h2,
+.rtl .journeysHeader h2,
+.rtl .ctaCopy h2 {
+  line-height: 1.18;
+}
+
+.rtl .storyCopy p,
+.rtl .purposeCopy > p,
+.rtl .principlesHeader > p:last-child,
+.rtl .principlesGrid p {
+  line-height: 1.95;
+}
+
+@media (max-width: 980px) {
+  .storyGrid,
+  .purposeSection,
+  .principlesHeader {
+    grid-template-columns: 1fr;
+  }
+
+  .storyGrid,
+  .purposeSection,
+  .principlesHeader {
+    gap: 3.25rem;
+  }
+
+  .storyCopy {
+    max-width: 43rem;
+  }
+
+  .purposeVisual {
+    width: min(48rem, 100%);
+  }
+
+  .purposeCopy {
+    max-width: 45rem;
+  }
+
+  .principlesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .journeyLinks {
+    grid-template-columns: 1fr;
+  }
+
+  .journeyReveal > a {
+    min-height: 15rem;
+  }
+
+  .ctaSection {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaActionReveal {
+    grid-column: 1;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .storySection,
+  .purposeSection,
+  .principlesSection,
+  .journeysSection,
+  .ctaSection {
+    padding-inline: 1.3rem;
+  }
+
+  .storyHeading h2 {
+    font-size: clamp(3.7rem, 17vw, 5.6rem);
+  }
+
+  .purposeVisual {
+    box-shadow: none;
+  }
+
+  .purposeCopy h2,
+  .principlesHeader h2,
+  .journeysHeader h2 {
+    font-size: clamp(3.1rem, 14vw, 4.7rem);
+  }
+
+  .principlesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .principlesGrid li,
+  .principlesGrid li:nth-child(2) {
+    min-height: 0;
+    border: 0;
+  }
+
+  .principlesGrid h3 {
+    margin-top: 0;
+  }
+
+  .ctaSection {
+    grid-template-columns: 1fr;
+    padding-block: 5rem;
+  }
+
+  .ctaActionReveal {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .principlesGrid li,
+  .journeyReveal > a,
+  .ctaAction {
+    transition: none;
+  }
+}

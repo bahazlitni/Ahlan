@@ -1,0 +1,85 @@
+.cue {
+  position: absolute;
+  z-index: 8;
+  bottom: clamp(0.8rem, 1.8vw, 1.4rem);
+  left: 50%;
+  display: grid;
+  width: 3rem;
+  height: 4.4rem;
+  place-items: center;
+  transform: translateX(-50%);
+  text-decoration: none;
+}
+
+.runway {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 3.4rem;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(188, 148, 82, 0.3) 20%,
+    rgba(188, 148, 82, 0.68) 78%,
+    transparent
+  );
+  transition: height 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.runway::after {
+  position: absolute;
+  bottom: 0.22rem;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  transform: translateX(-50%) rotate(45deg);
+  background: rgba(214, 175, 109, 0.86);
+  content: "";
+}
+
+.beacon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translate3d(-50%, -0.15rem, 0) rotate(45deg);
+  background: #e0bd7d;
+  box-shadow: 0 0 13px rgba(214, 175, 109, 0.8);
+  animation: runway-descent 2.25s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.cue:hover .runway {
+  height: 3.8rem;
+}
+
+@keyframes runway-descent {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -0.2rem, 0) rotate(45deg) scale(0.7);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  72% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, 2.9rem, 0) rotate(45deg) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beacon {
+    top: 55%;
+    animation: none;
+  }
+
+  .runway {
+    transition: none;
+  }
+}

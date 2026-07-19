@@ -1,0 +1,1270 @@
+.page {
+  --journey-paper: #eee5d6;
+  --journey-paper-deep: #e3d5bf;
+  --journey-ink: #07152f;
+  --journey-gold: #a77b3c;
+  --journey-gold-bright: #c99f5a;
+  --journey-night: #061229;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--journey-night);
+  color: var(--journey-ink);
+}
+
+.arrival {
+  --journey-paper: #f0e9de;
+  --journey-paper-deep: #e7dac7;
+  --journey-gold: #9d7137;
+}
+
+.transit {
+  --journey-paper: #e8e2d7;
+  --journey-paper-deep: #dcd2c2;
+  --journey-gold: #aa8246;
+}
+
+.serviceSwitcher {
+  position: sticky;
+  z-index: 45;
+  top: clamp(4.2rem, 6.5vw, 5.5rem);
+  border-bottom: 1px solid rgba(7, 21, 47, 0.18);
+  background: rgba(239, 231, 217, 0.94);
+  box-shadow: 0 0.7rem 2.5rem rgba(4, 12, 28, 0.08);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+}
+
+.serviceSwitcherInner {
+  display: flex;
+  width: min(92rem, 100%);
+  min-height: 5.2rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 5rem);
+}
+
+.switcherLabel {
+  flex: 0 0 auto;
+  color: rgba(7, 21, 47, 0.58);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.switcherLinks {
+  display: flex;
+  align-self: center;
+
+}
+
+.switcherLinks a {
+  position: relative;
+  display: flex;
+  min-width: clamp(8.6rem, 12vw, 11.5rem);
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.8rem 1.5rem;
+  border-left: 1px solid rgba(7, 21, 47, 0.11);
+  color: rgba(7, 21, 47, 0.56);
+  text-decoration: none;
+  transition: color 220ms ease, background 220ms ease;
+}
+
+.switcherLinks a:last-child {
+  border-right: 1px solid rgba(7, 21, 47, 0.11);
+}
+
+.switcherLinks a::after {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 0;
+  left: 1.5rem;
+  height: 2px;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  background: var(--journey-gold);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.switcherLinks a:hover,
+.switcherLinks .switcherActive {
+  background: rgba(255, 255, 255, 0.23);
+  color: var(--journey-ink);
+}
+
+.switcherLinks a:hover::after,
+.switcherLinks .switcherActive::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.switcherLinks a > span:first-child {
+  font-size: 0.9rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.switcherLinks a > span:last-child {
+  color: var(--journey-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.9rem;
+}
+
+.journeySection {
+  position: relative;
+  scroll-margin-top: clamp(9rem, 13vw, 11rem);
+  padding: clamp(6rem, 10vw, 10rem) clamp(1.25rem, 7vw, 8.5rem) clamp(7rem, 11vw, 11rem);
+  background:
+    radial-gradient(circle at 89% 8%, rgba(188, 148, 82, 0.13), transparent 24rem),
+    var(--journey-paper);
+}
+
+.journeySection::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+}
+
+.overview,
+.routeMap,
+.journeyLayout {
+  position: relative;
+  z-index: 1;
+  width: min(90rem, 100%);
+  margin-inline: auto;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.65fr);
+  align-items: end;
+  gap: clamp(3rem, 8vw, 9rem);
+}
+
+.overview h2 {
+  max-width: 12ch;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.5rem, 6.4vw, 7.2rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+
+.overviewDescription {
+  max-width: 41ch;
+  margin: 0 0 0.35rem;
+  color: rgba(7, 21, 47, 0.66);
+  font-size: clamp(1rem, 1.15vw, 1.16rem);
+  line-height: 1.85;
+}
+
+.routeMap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(4.5rem, 8vw, 8rem);
+  padding: 1.6rem 0 1.4rem;
+  border-top: 1px solid rgba(7, 21, 47, 0.17);
+  border-bottom: 1px solid rgba(7, 21, 47, 0.17);
+}
+
+.routePoint {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.routeNumber {
+  display: grid;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(7, 21, 47, 0.32);
+  border-radius: 50%;
+  color: var(--journey-gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.routeName {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  padding-right: 0.9rem;
+  color: rgba(7, 21, 47, 0.75);
+  font-size: 0.88rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.routeLine {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 1.2rem;
+  left: 2.3rem;
+  height: 1px;
+  overflow: hidden;
+  background: rgba(7, 21, 47, 0.18);
+}
+
+.routeLine i {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 38%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--journey-gold), transparent);
+  animation: route-pulse 5s ease-in-out infinite;
+}
+
+.routePoint:nth-child(2) .routeLine i {
+  animation-delay: 1.6s;
+}
+
+.journeyLayout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(3rem, 7vw, 8rem);
+  margin-top: clamp(6rem, 10vw, 10rem);
+}
+
+.journeyRail {
+  position: sticky;
+  top: clamp(11.5rem, 15vw, 14rem);
+  padding-top: 0.35rem;
+}
+
+.journeyRail > p {
+  margin: 0 0 1.45rem;
+  color: var(--journey-gold);
+  font-size: 0.96rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.journeyRail ol,
+.steps,
+.includedList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journeyRail li {
+  border-top: 1px solid rgba(7, 21, 47, 0.14);
+}
+
+.journeyRail li:last-child {
+  border-bottom: 1px solid rgba(7, 21, 47, 0.14);
+}
+
+.journeyRail a {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  gap: 0.6rem;
+  padding: 0.95rem 0;
+  color: rgba(7, 21, 47, 0.56);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: color 220ms ease, padding-left 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journeyRail a span {
+  color: var(--journey-gold);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.journeyRail a:hover {
+  padding-left: 0.35rem;
+  color: var(--journey-ink);
+}
+
+.railSignature {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2.2rem;
+}
+
+.railSignature > span {
+  width: 3.5rem;
+  height: 1px;
+  background: rgba(167, 123, 60, 0.45);
+}
+
+.railSignature img {
+  width: 1.5rem;
+  height: auto;
+  opacity: 0.82;
+}
+
+.steps {
+  display: grid;
+  gap: clamp(5rem, 10vw, 10rem);
+  min-width: 0;
+}
+
+.step {
+  scroll-margin-top: 13rem;
+}
+
+.stepCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.92fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 5rem);
+}
+
+.departure .step:nth-child(even) .stepVisual,
+.arrival .step:nth-child(odd) .stepVisual {
+  order: 2;
+}
+
+.stepVisual {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(7, 21, 47, 0.26);
+  background: var(--journey-night);
+  box-shadow: 1rem 1rem 0 rgba(7, 21, 47, 0.07);
+}
+
+.stepVisual::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0.7rem;
+  border: 1px solid rgba(238, 229, 214, 0.33);
+  content: "";
+  pointer-events: none;
+}
+
+.stepVisual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: saturate(0.86) contrast(1.02);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+}
+
+.stepCard:hover .stepVisual img {
+  transform: scale(1.025);
+  filter: saturate(0.98) contrast(1.02);
+}
+
+.imageVeil {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(3, 10, 23, 0.72));
+}
+
+.stepContent {
+  padding-block: 1rem;
+}
+
+.stepContent h3 {
+  max-width: 14ch;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 3.8vw, 4.3rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.stepContent > p {
+  max-width: 46ch;
+  margin: 1.5rem 0 0;
+  color: rgba(7, 21, 47, 0.64);
+  font-size: clamp(0.98rem, 1.08vw, 1.08rem);
+  line-height: 1.78;
+}
+
+.stepContent ul {
+  display: grid;
+  gap: 0.72rem;
+  margin: 1.8rem 0 0;
+  padding: 1.45rem 0 0;
+  border-top: 1px solid rgba(7, 21, 47, 0.16);
+  list-style: none;
+}
+
+.stepContent ul li {
+  position: relative;
+  padding-left: 1.45rem;
+  color: rgba(7, 21, 47, 0.7);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.stepContent ul li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.38rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--journey-gold);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.transit .journeyLayout {
+  grid-template-columns: 1fr;
+}
+
+.transit .journeyRail {
+  position: relative;
+  top: auto;
+  display: none;
+}
+
+.transit .steps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  counter-reset: transit-step;
+}
+
+.transit .step {
+  min-width: 0;
+}
+
+.transit .step:last-child:nth-child(odd) {
+  width: calc(50% - clamp(0.75rem, 1.5vw, 1.5rem));
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.transit .stepCard {
+  height: 100%;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 0;
+  border: 1px solid rgba(7, 21, 47, 0.15);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.transit .stepVisual {
+  order: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(7, 21, 47, 0.16);
+  box-shadow: none;
+}
+
+.transit .stepVisual img {
+  aspect-ratio: 16 / 9;
+}
+
+.transit .stepContent {
+  padding: clamp(2rem, 3.5vw, 3.2rem);
+}
+
+.transit .stepContent h3 {
+  font-size: clamp(2.2rem, 3.5vw, 3.8rem);
+}
+
+.includedSection {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(3rem, 8vw, 10rem);
+  padding: clamp(7rem, 11vw, 11rem) clamp(1.25rem, 8vw, 8.5rem);
+  background:
+    linear-gradient(125deg, rgba(188, 148, 82, 0.08), transparent 35%),
+    #061229;
+  color: #f4f0e8;
+}
+
+.includedSection::before {
+  position: absolute;
+  top: 0;
+  right: 7vw;
+  width: 1px;
+  height: 100%;
+  content: "";
+  background: linear-gradient(180deg, transparent, rgba(188, 148, 82, 0.25), transparent);
+}
+
+.includedHeading {
+  align-self: start;
+}
+
+.includedHeading h2 {
+  margin: 0;
+  font-size: clamp(3.25rem, 5.7vw, 6.6rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+}
+
+.includedHeading h2 em {
+  color: #bc9452;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.includedList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.includedList li {
+  display: grid;
+  min-height: 6.5rem;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-right: 1px solid rgba(188, 148, 82, 0.15);
+  border-bottom: 1px solid rgba(188, 148, 82, 0.15);
+}
+
+.includedList li:nth-child(even) {
+  border-right: 0;
+}
+
+.includedList p {
+  margin: 0;
+  color: rgba(244, 240, 232, 0.75);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.availabilityNote {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: 2.1rem 1fr;
+  gap: 1rem;
+  margin: -4rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(188, 148, 82, 0.18);
+  color: rgba(244, 240, 232, 0.45);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.availabilityNote > span {
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  border: 1px solid rgba(188, 148, 82, 0.45);
+  border-radius: 50%;
+  color: #bc9452;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+.tailoredSection {
+  padding: clamp(7rem, 11vw, 11rem) clamp(1.25rem, 8vw, 8.5rem);
+  background: var(--journey-paper-deep);
+  color: var(--journey-ink);
+}
+
+.tailoredHeader,
+.tailoredGrid {
+  width: min(90rem, 100%);
+  margin-inline: auto;
+}
+
+.tailoredHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.55fr);
+  column-gap: clamp(3rem, 8vw, 9rem);
+}
+
+.tailoredHeader h2 {
+  max-width: 16ch;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.2rem, 5.5vw, 6.3rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.tailoredHeader > p:last-child {
+  max-width: 40ch;
+  align-self: end;
+  margin: 0 0 0.35rem;
+  color: rgba(7, 21, 47, 0.64);
+  font-size: clamp(1rem, 1.1vw, 1.12rem);
+  line-height: 1.75;
+}
+
+.tailoredGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(4rem, 7vw, 7rem);
+  border-top: 1px solid rgba(7, 21, 47, 0.22);
+  border-bottom: 1px solid rgba(7, 21, 47, 0.22);
+}
+
+.tailoredGrid article {
+  min-height: 19rem;
+  padding: clamp(2rem, 3.5vw, 3.5rem);
+  border-right: 1px solid rgba(7, 21, 47, 0.18);
+  transition: background 280ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tailoredGrid article:last-child {
+  border-right: 0;
+}
+
+.tailoredGrid article:hover {
+  transform: translateY(-0.45rem);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.tailoredGrid h3 {
+  max-width: 12ch;
+  margin: 4rem 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 2.6vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.tailoredGrid p {
+  max-width: 35ch;
+  margin: 1.2rem 0 0;
+  color: rgba(7, 21, 47, 0.61);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.bookingSection {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 5rem);
+  padding: clamp(5.5rem, 8vw, 8rem) clamp(1.25rem, 8vw, 8.5rem);
+  overflow: hidden;
+  border-top: 1px solid rgba(188, 148, 82, 0.16);
+  background: #040c1c;
+  color: #f4f0e8;
+}
+
+.bookingSection::after {
+  position: absolute;
+  top: -9rem;
+  right: -5rem;
+  width: 32rem;
+  aspect-ratio: 1;
+  border: 1px solid rgba(188, 148, 82, 0.12);
+  border-radius: 50%;
+  content: "";
+  box-shadow: 0 0 0 3rem rgba(188, 148, 82, 0.025), 0 0 0 7rem rgba(188, 148, 82, 0.018);
+}
+
+.bookingCopy,
+.bookingActions {
+  position: relative;
+  z-index: 1;
+}
+.bookingCopy > p {
+  margin: 0 0 1rem;
+  color: #bc9452;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.bookingCopy h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 4vw, 4.8rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.bookingActions {
+  display: flex;
+  min-width: 15rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.1rem;
+}
+
+.primaryAction,
+.nextAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  color: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.primaryAction {
+  padding: 1.15rem 1.3rem;
+  border: 1px solid #bc9452;
+  background: #bc9452;
+  color: #07152f;
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.primaryAction:hover {
+  background: transparent;
+  color: #d8b370;
+}
+
+.nextAction {
+  border-bottom: 1px solid rgba(188, 148, 82, 0.24);
+  color: rgba(244, 240, 232, 0.58);
+  transition: color 220ms ease, padding-left 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nextAction:hover {
+  padding-left: 0.35rem;
+  color: #d8b370;
+}
+
+.rtl .overview h2,
+.rtl .stepContent h3,
+.rtl .includedHeading h2,
+.rtl .tailoredHeader h2,
+.rtl .tailoredGrid h3,
+.rtl .bookingCopy h2 {
+  line-height: 1.18;
+}
+
+.rtl .overviewDescription,
+.rtl .stepContent > p,
+.rtl .stepContent ul li,
+.rtl .availabilityNote,
+.rtl .tailoredHeader > p:last-child,
+.rtl .tailoredGrid p {
+  line-height: 1.95;
+}
+
+.rtl .switcherLinks a {
+  border-right: 1px solid rgba(7, 21, 47, 0.11);
+  border-left: 0;
+}
+
+.rtl .switcherLinks a:last-child {
+  border-left: 1px solid rgba(7, 21, 47, 0.11);
+}
+
+.rtl .routeName {
+  padding-right: 0;
+  padding-left: 0.9rem;
+}
+
+.rtl .routeLine {
+  right: 2.3rem;
+  left: 1.2rem;
+}
+
+.rtl .routeLine i {
+  right: 0;
+  left: auto;
+}
+
+.rtl .journeyRail a {
+  transition: color 220ms ease, padding-right 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rtl .journeyRail a:hover {
+  padding-right: 0.35rem;
+  padding-left: 0;
+}
+
+.rtl .stepContent ul li {
+  padding-right: 1.45rem;
+  padding-left: 0;
+}
+
+.rtl .stepContent ul li::before {
+  right: 0;
+  left: auto;
+}
+
+.rtl .includedList li {
+  border-right: 0;
+  border-left: 1px solid rgba(188, 148, 82, 0.15);
+}
+
+.rtl .includedList li:nth-child(even) {
+  border-left: 0;
+}
+
+.rtl .tailoredGrid article {
+  border-right: 0;
+  border-left: 1px solid rgba(7, 21, 47, 0.18);
+}
+
+.rtl .tailoredGrid article:last-child {
+  border-left: 0;
+}
+
+.rtl .nextAction {
+  transition: color 220ms ease, padding-right 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rtl .nextAction:hover {
+  padding-right: 0.35rem;
+  padding-left: 0;
+}
+
+@keyframes route-pulse {
+  0%, 15% { transform: translateX(-100%); opacity: 0; }
+  35%, 65% { opacity: 1; }
+  85%, 100% { transform: translateX(270%); opacity: 0; }
+}
+
+@media (max-width: 1120px) {
+  .journeyLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .journeyRail {
+    display: none;
+  }
+
+  .stepCard {
+    grid-template-columns: minmax(0, 1.03fr) minmax(17rem, 0.97fr);
+  }
+
+  .includedSection {
+    grid-template-columns: 1fr;
+  }
+
+  .availabilityNote {
+    grid-column: 1;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .serviceSwitcherInner {
+    min-height: 4.8rem;
+    padding-inline: 0;
+  }
+
+  .switcherLabel {
+    display: none;
+  }
+
+  .switcherLinks {
+    width: 100%;
+  }
+
+  .switcherLinks a {
+    min-width: 0;
+    flex: 1 1 0;
+    padding-inline: 1rem;
+    text-align: center;
+  }
+
+  .overview,
+  .tailoredHeader {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .stepCard,
+  .transit .stepCard {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .departure .step:nth-child(even) .stepVisual,
+  .arrival .step:nth-child(odd) .stepVisual {
+    order: 0;
+  }
+
+  .stepContent {
+    padding: 0;
+  }
+
+  .transit .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .transit .step:last-child:nth-child(odd) {
+    width: auto;
+    grid-column: auto;
+  }
+
+  .includedList,
+  .tailoredGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .includedList li,
+  .includedList li:nth-child(even) {
+    border-right: 0;
+  }
+
+  .tailoredGrid article {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(7, 21, 47, 0.18);
+  }
+
+  .tailoredGrid article:last-child {
+    border-bottom: 0;
+  }
+
+  .tailoredGrid h3 {
+    margin-top: 2.6rem;
+  }
+
+  .bookingSection {
+    grid-template-columns: auto 1fr;
+  }
+
+  .bookingActions {
+    grid-column: 1 / -1;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .serviceSwitcher {
+    top: 4.2rem;
+  }
+
+  .switcherLinks a {
+    min-height: 4.55rem;
+    padding: 0.7rem 0.45rem;
+  }
+
+  .switcherLinks a::after {
+    right: 0.65rem;
+    left: 0.65rem;
+  }
+
+  .switcherLinks a > span:first-child,
+  .switcherLinks a > span:last-child {
+    font-size: 0.8rem;
+  }
+
+  .journeySection {
+    padding-top: 5.5rem;
+  }
+
+  .overview h2 {
+    font-size: clamp(3.25rem, 15vw, 4.7rem);
+  }
+
+  .routeMap {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .routePoint {
+    min-height: 4.5rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid rgba(7, 21, 47, 0.12);
+  }
+
+  .routePoint:last-child {
+    border-bottom: 0;
+  }
+
+  .routeLine {
+    top: 3.4rem;
+    right: auto;
+    bottom: -1.1rem;
+    left: 1.1rem;
+    width: 1px;
+    height: 2.2rem;
+  }
+
+  .routeLine i {
+    display: none;
+  }
+
+  .journeyLayout {
+    margin-top: 5rem;
+  }
+
+  .steps {
+    gap: 5.8rem;
+  }
+
+  .stepVisual {
+    box-shadow: 0.55rem 0.55rem 0 rgba(7, 21, 47, 0.07);
+  }
+
+  .stepContent h3 {
+    font-size: clamp(2.35rem, 11vw, 3.4rem);
+  }
+
+  .includedSection,
+  .tailoredSection {
+    padding-block: 6rem;
+  }
+
+  .includedHeading h2 {
+    font-size: clamp(3.1rem, 14vw, 4.7rem);
+  }
+
+  .tailoredHeader h2 {
+    font-size: clamp(3rem, 13vw, 4.4rem);
+  }
+
+  .bookingSection {
+    grid-template-columns: 1fr;
+    padding-block: 5rem;
+  }
+
+  .bookingActions {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .routeLine i {
+    animation: none;
+  }
+
+  .stepVisual img,
+  .tailoredGrid article,
+  .primaryAction,
+  .nextAction,
+  .journeyRail a,
+  .switcherLinks a,
+  .switcherLinks a::after {
+    transition: none;
+  }
+}
+
+/* Restrained service-page treatment: content first, without framed imagery or
+   decorative card furniture. */
+.switcherLabel {
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.switcherLinks a,
+.switcherLinks a:last-child {
+  min-width: clamp(7.5rem, 10vw, 9.5rem);
+  flex-direction: row;
+  border: 0;
+}
+
+.switcherLinks a::after {
+  display: none;
+}
+
+.switcherLinks a > span:first-child,
+.switcherLinks a > span:last-child {
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.routeMap {
+  padding: 1.3rem 1.5rem;
+  border: 0;
+  background: rgba(7, 21, 47, 0.055);
+}
+
+.routeNumber {
+  display: block;
+  width: auto;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.9rem;
+}
+
+.routeLine,
+.railSignature,
+.includedSection::before,
+.bookingSection::after {
+  display: none;
+}
+
+.stepVisual {
+  border: 0;
+  box-shadow: none;
+}
+
+.stepVisual::before {
+  display: none;
+}
+
+.imageVeil {
+  background: linear-gradient(180deg, transparent 70%, rgba(3, 10, 23, 0.2));
+}
+
+.stepContent ul {
+  gap: 0.55rem;
+  padding: 0 0 0 1.15rem;
+  border: 0;
+  list-style: disc;
+}
+
+.stepContent ul li {
+  padding-left: 0;
+  font-size: 0.96rem;
+}
+
+.stepContent ul li::before {
+  display: none;
+}
+
+.transit .stepCard {
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.transit .stepVisual {
+  border: 0;
+}
+
+.includedList {
+  gap: 0.65rem;
+  border: 0;
+}
+
+.includedList li,
+.includedList li:nth-child(even) {
+  display: block;
+  min-height: 0;
+  padding: 1.1rem 1.2rem;
+  border: 0;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.includedList p {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.availabilityNote {
+  display: block;
+  margin: 2rem 0 0;
+  padding-top: 0;
+  border: 0;
+  font-size: 0.94rem;
+}
+
+.tailoredGrid {
+  gap: clamp(2rem, 4vw, 4.5rem);
+  border: 0;
+}
+
+.tailoredGrid article,
+.tailoredGrid article:last-child {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  transition: none;
+}
+
+.tailoredGrid article:hover {
+  transform: none;
+  background: transparent;
+}
+
+.tailoredGrid h3 {
+  margin-top: 0;
+}
+
+.bookingSection {
+  grid-template-columns: minmax(0, 1fr) auto;
+  border: 0;
+}
+
+.bookingCopy > p {
+  max-width: 48ch;
+  margin: 1.2rem 0 0;
+  color: rgba(244, 240, 232, 0.62);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.7;
+}
+
+.primaryAction,
+.nextAction {
+  justify-content: center;
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.primaryAction {
+  border: 0;
+}
+
+.primaryAction:hover {
+  background: #d4ad69;
+  color: #07152f;
+}
+
+@media (max-width: 900px) {
+  .bookingSection {
+    grid-template-columns: 1fr;
+  }
+
+  .bookingActions {
+    width: min(28rem, 100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .routeMap,
+  .includedList {
+    grid-template-columns: 1fr;
+  }
+
+  .routePoint {
+    grid-template-columns: 1.8rem 1fr;
+  }
+
+  .switcherLabel {
+    display: none;
+  }
+
+  .switcherLinks {
+    width: 100%;
+  }
+
+  .switcherLinks a,
+  .switcherLinks a:last-child {
+    min-width: 0;
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0.55rem;
+  }
+}

@@ -1,0 +1,46 @@
+.thinkingText {
+  display: inline-block;
+
+  color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    var(--thinking-base-color) 0%,
+    var(--thinking-base-color) 30%,
+    var(--thinking-highlight-color) 50%,
+    var(--thinking-base-color) 70%,
+    var(--thinking-base-color) 100%
+  );
+
+  /*
+   * The gradient is a repeating tile.
+   * The animation moves it exactly one tile width,
+   * making the first and last frames identical.
+   */
+  background-size: var(--thinking-shimmer-width) 100%;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: thinkingShimmer var(--thinking-duration) linear infinite;
+  will-change: background-position;
+}
+
+@keyframes thinkingShimmer {
+  from {
+    background-position: 0 50%;
+  }
+
+  to {
+    background-position: var(--thinking-shimmer-width) 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinkingText {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}

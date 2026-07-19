@@ -1,0 +1,123 @@
+.footer {
+  padding: clamp(4.5rem, 7vw, 7rem) clamp(1.5rem, 8vw, 8.5rem) 1.75rem;
+  border-top: 1px solid rgba(188, 148, 82, 0.1);
+  background: #030a17;
+  color: #f4f0e8;
+}
+
+.footerMain {
+  display: grid;
+  width: min(86rem, 100%);
+  grid-template-columns: minmax(16rem, 1.5fr) minmax(8rem, 0.55fr) minmax(12rem, 0.75fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  margin-inline: auto;
+}
+
+.footerBrand img {
+  display: block;
+  width: clamp(8.5rem, 13vw, 11.5rem);
+  height: auto;
+}
+
+.footerBrand p {
+  max-width: 34ch;
+  margin: 1.5rem 0 0;
+  color: rgba(244, 240, 232, 0.38);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.footerLinks,
+.footerContact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.footerLinks > span,
+.footerContact > span {
+  margin-bottom: 0.4rem;
+  color: #bc9452;
+  font-size: 0.94rem;
+  font-style: normal;
+  font-weight: 590;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.footerLinks a,
+.footerContact a,
+.footerContact p {
+  margin: 0;
+  color: rgba(244, 240, 232, 0.54);
+  font-size: 0.98rem;
+  font-style: normal;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.footerLinks a:hover,
+.footerContact a:hover {
+  color: #d6af6d;
+}
+
+.footerBottom {
+  display: flex;
+  width: min(86rem, 100%);
+  justify-content: space-between;
+  gap: 2rem;
+  margin: clamp(4rem, 7vw, 7rem) auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(188, 148, 82, 0.14);
+  color: rgba(244, 240, 232, 0.28);
+  font-size: 0.86rem;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.footerBottom a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.footerCredits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.4rem;
+}
+
+.footerBottom a:hover {
+  color: #d6af6d;
+}
+
+.rtl .footerBrand p {
+  line-height: 1.9;
+}
+
+@media (max-width: 800px) {
+  .footer {
+    padding: 4.5rem 1.3rem 1.5rem;
+  }
+
+  .footerMain {
+    grid-template-columns: 1fr;
+    gap: 3.25rem;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footerLinks a,
+  .footerContact a {
+    transition-duration: 0.01ms;
+  }
+}

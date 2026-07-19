@@ -1,0 +1,201 @@
+.services {
+  position: relative;
+  display: grid;
+  min-height: min(62rem, 110svh);
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(7rem, 10vw, 10rem) clamp(1.5rem, 8vw, 8.5rem);
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255, 240, 210, 0.2), transparent 28rem),
+    #bc9452;
+  color: #07152f;
+  contain: layout paint;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: min(94rem, 100%);
+  margin-inline: auto;
+}
+
+.intro {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.intro h2 {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(3.3rem, 6vw, 6.7rem);
+  font-weight: 510;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.8rem, 3vw, 3.5rem);
+  margin-top: clamp(4rem, 6.5vw, 6.5rem);
+}
+
+.cardReveal {
+  min-width: 0;
+  height: 100%;
+}
+
+.serviceCard {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-rows: auto 1fr;
+  color: #07152f;
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.cardReveal .serviceCard {
+  height: 100%;
+}
+
+.serviceCard:hover {
+  color: #020a16;
+}
+
+.cardVisual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  overflow: hidden;
+  background: #040c1c;
+}
+
+.cardVisual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.8) contrast(1.04);
+  transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 500ms ease;
+}
+
+.serviceCard:hover .cardVisual img {
+  transform: scale(1.045);
+  filter: saturate(0.98) contrast(1.04);
+}
+
+.imageShade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 10, 23, 0.05), rgba(3, 10, 23, 0.56)),
+    linear-gradient(90deg, rgba(3, 10, 23, 0.22), transparent 48%);
+}
+
+.cardCopy {
+  display: flex;
+  min-height: 13rem;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem 0 0;
+}
+
+.cardCopy h3 {
+  margin: 0;
+  color: #07152f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 3.4vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.cardCopy > p {
+  max-width: 35ch;
+  margin: 1rem 0 0;
+  color: rgba(7, 21, 47, 0.76);
+  font-size: clamp(1rem, 1.05vw, 1.08rem);
+  line-height: 1.7;
+}
+
+.cardAction {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 1.3rem;
+  color: #07152f;
+  font-size: 0.92rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35rem;
+}
+
+:global(.arabicSite) .intro h2 {
+  line-height: 1.05;
+}
+
+:global(.arabicSite) .cardCopy > p {
+  line-height: 1.9;
+}
+
+.serviceCard:focus-visible {
+  outline-color: #07152f;
+  outline-offset: 5px;
+}
+
+@media (max-width: 980px) {
+  .services {
+    min-height: auto;
+  }
+
+  .serviceGrid {
+    width: min(40rem, 100%);
+    grid-template-columns: 1fr;
+    margin-inline: auto;
+  }
+
+  .cardVisual {
+    aspect-ratio: 16 / 9;
+  }
+
+  .cardCopy {
+    min-height: 13rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .services {
+    padding: 6rem 1.3rem;
+  }
+
+  .intro h2 {
+    font-size: clamp(3.1rem, 15vw, 5.2rem);
+    line-height: 0.95;
+  }
+
+  .serviceGrid {
+    margin-top: 3.75rem;
+  }
+
+  .cardCopy {
+    min-height: 12.5rem;
+    padding: 1.7rem;
+  }
+
+  .cardCopy h3 {
+    font-size: 2.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceCard,
+  .cardVisual img {
+    transition: none;
+  }
+}
