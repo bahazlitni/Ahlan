@@ -1,6 +1,5 @@
 import { SiteFooter } from "@/components/navigation/SiteFooter";
 import { SiteNavbar } from "@/components/navigation/SiteNavbar";
-import { discoverJourneyFrames } from "@/lib/journey/discoverJourneyFrames";
 import type { Locale } from "@/lib/i18n";
 
 import { HeroExperiencePortal } from "./HeroExperiencePortal";
@@ -14,14 +13,12 @@ type LandingPageProps = {
   locale?: Locale;
 };
 
-export async function LandingPage({ locale = "en" }: LandingPageProps) {
-  const frames = await discoverJourneyFrames();
-
+export function LandingPage({ locale = "en" }: LandingPageProps) {
   return (
     <>
       <SiteNavbar locale={locale} />
       <main>
-        <HeroExperiencePortal frames={frames} locale={locale} />
+        <HeroExperiencePortal locale={locale} />
         <ServicesTeaser locale={locale} />
         <ExperienceGallery locale={locale} />
         <JourneyCallToAction locale={locale} />

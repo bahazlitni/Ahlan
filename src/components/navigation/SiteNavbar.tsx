@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 
+import { useNavbarHidden } from "@/layout/navbar-visibility";
 import {
   localizedPath,
   stripLocale,
@@ -89,6 +90,7 @@ export function SiteNavbar({ locale = "en" }: SiteNavbarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const servicesMenuRef = useRef<HTMLDetailsElement>(null);
+  const navbarHidden = useNavbarHidden();
   const copy = navCopy[locale];
   const services = servicesCopy[locale];
   const barePathname = stripLocale(pathname);
@@ -110,10 +112,22 @@ export function SiteNavbar({ locale = "en" }: SiteNavbarProps) {
     if (event.key === "Escape") closeMenus();
   };
 
+  const handleVisibilityTransitionEnd = () => {
+    if (navbarHidden) closeMenus();
+  };
+
   return (
     <header
-      className={cn(styles.siteNavbar, locale === "ar" && styles.rtl)}
+      data-site-navbar
+      className={cn(
+        styles.siteNavbar,
+        navbarHidden && styles.siteNavbarHidden,
+        locale === "ar" && styles.rtl,
+      )}
+      aria-hidden={navbarHidden || undefined}
+      inert={navbarHidden}
       onKeyDown={handleEscape}
+      onTransitionEnd={handleVisibilityTransitionEnd}
     >
       <Link
         href={localizedPath("/", locale)}

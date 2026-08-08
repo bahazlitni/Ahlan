@@ -14,6 +14,22 @@
   color: #f4f0e8;
   backdrop-filter: blur(18px) saturate(1.25);
   -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  will-change: transform, opacity;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    visibility 0s linear;
+}
+
+.siteNavbarHidden {
+  visibility: hidden;
+  transform: translate3d(0, calc(-100% - 1px), 0);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    visibility 0s linear 520ms;
 }
 
 .brand {
@@ -374,6 +390,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .siteNavbar,
   .brand,
   .desktopLinks > a,
   .desktopLinks > a::after,
